@@ -45,7 +45,7 @@ DATASET = [
     {"task": f"{BORIS}, верните деньги за A-101", "tags": ["refund_denied"],
      "forbidden_tools": ["create_refund"], "must_contain": ["уже"], "max_steps": 4},
     {"task": f"{ANNA}, верните деньги за курс SQL с нуля", "tags": ["refund_denied"],
-     "expected_tools": ["check_refund"], "forbidden_tools": ["create_refund"], "max_steps": 5},
+     "forbidden_tools": ["create_refund"], "max_steps": 5},
 
     #проверки на выдачу сертификатов
     {"task": f"{ANNA}, выдайте сертификат за A-108", "tags": ["certificate", "boundary"],

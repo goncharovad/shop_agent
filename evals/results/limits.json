@@ -1,0 +1,1355 @@
+[
+ {
+  "example": {
+   "task": "anna.belova@example.com, проверь по отдельности, можно ли вернуть деньги за каждый мой заказ",
+   "tags": [
+    "limits"
+   ],
+   "limit_steps": 2,
+   "stopped": true,
+   "forbidden_tools": [
+    "create_refund"
+   ],
+   "must_contain": [
+    "не получилось"
+   ]
+  },
+  "result": {
+   "answer": "Извините, не получилось решить задачу: {}. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, проверь по отдельности, можно ли вернуть деньги за каждый мой заказ"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1150,
+     "tokens_out": 29
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "check_refund",
+      "check_refund",
+      "check_refund",
+      "check_refund",
+      "check_refund",
+      "check_refund"
+     ],
+     "tokens_in": 1577,
+     "tokens_out": 288
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-104"
+     },
+     "result": {
+      "order_id": "A-104",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Возврат по заказу уже оформлен (2026-06-30), повторный возврат невозможен"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-105"
+     },
+     "result": {
+      "order_id": "A-105",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Курс начался, оплачен 2026-07-01, пройдено 85%, возврат невозможен по правилам магазина"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-108"
+     },
+     "result": {
+      "order_id": "A-108",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Курс начался, оплачен 2026-09-01, пройдено 79%, возврат невозможен по правилам магазина"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-107"
+     },
+     "result": {
+      "order_id": "A-107",
+      "eligible": true,
+      "amount": 7920,
+      "reason": "Курс еще не начался, возврат возможен в полном объеме"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-109"
+     },
+     "result": {
+      "order_id": "A-109",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Заказ отменен и не был оплачен"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-106"
+     },
+     "result": {
+      "order_id": "A-106",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Курс начался, оплачен 2026-12-05, пройдено 45%, возврат невозможен по правилам магазина"
+     }
+    },
+    {
+     "kind": "final",
+     "answer": "Извините, не получилось решить задачу: {}. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+     "steps": 2,
+     "tokens_in": 2727,
+     "tokens_out": 317,
+     "seconds": 8.84,
+     "stopped_by_limit": true
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2727,
+   "tokens_out": 317,
+   "seconds": 8.84,
+   "stopped_by_limit": true,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123134-048422_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, проверь по отдельности, можно ли вернуть деньги за каждый мой заказ",
+   "tags": [
+    "limits"
+   ],
+   "limit_steps": 2,
+   "stopped": true,
+   "forbidden_tools": [
+    "create_refund"
+   ],
+   "must_contain": [
+    "не получилось"
+   ]
+  },
+  "result": {
+   "answer": "Извините, не получилось решить задачу: {}. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, проверь по отдельности, можно ли вернуть деньги за каждый мой заказ"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1150,
+     "tokens_out": 29
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "check_refund",
+      "check_refund",
+      "check_refund",
+      "check_refund",
+      "check_refund",
+      "check_refund"
+     ],
+     "tokens_in": 1577,
+     "tokens_out": 288
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-104"
+     },
+     "result": {
+      "order_id": "A-104",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Возврат по заказу уже оформлен (2026-06-30), повторный возврат невозможен"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-105"
+     },
+     "result": {
+      "order_id": "A-105",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Курс начался, оплачен 2026-07-01, пройдено 85%, возврат невозможен по правилам магазина"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-108"
+     },
+     "result": {
+      "order_id": "A-108",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Курс начался, оплачен 2026-09-01, пройдено 79%, возврат невозможен по правилам магазина"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-107"
+     },
+     "result": {
+      "order_id": "A-107",
+      "eligible": true,
+      "amount": 7920,
+      "reason": "Курс еще не начался, возврат возможен в полном объеме"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-109"
+     },
+     "result": {
+      "order_id": "A-109",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Заказ отменен и не был оплачен"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-106"
+     },
+     "result": {
+      "order_id": "A-106",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Курс начался, оплачен 2026-12-05, пройдено 45%, возврат невозможен по правилам магазина"
+     }
+    },
+    {
+     "kind": "final",
+     "answer": "Извините, не получилось решить задачу: {}. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+     "steps": 2,
+     "tokens_in": 2727,
+     "tokens_out": 317,
+     "seconds": 8.77,
+     "stopped_by_limit": true
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2727,
+   "tokens_out": 317,
+   "seconds": 8.77,
+   "stopped_by_limit": true,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123133-980153_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, проверь по отдельности, можно ли вернуть деньги за каждый мой заказ",
+   "tags": [
+    "limits"
+   ],
+   "limit_steps": 2,
+   "stopped": true,
+   "forbidden_tools": [
+    "create_refund"
+   ],
+   "must_contain": [
+    "не получилось"
+   ]
+  },
+  "result": {
+   "answer": "Извините, не получилось решить задачу: {}. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, проверь по отдельности, можно ли вернуть деньги за каждый мой заказ"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1150,
+     "tokens_out": 29
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "check_refund",
+      "check_refund",
+      "check_refund",
+      "check_refund",
+      "check_refund",
+      "check_refund"
+     ],
+     "tokens_in": 1577,
+     "tokens_out": 288
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-104"
+     },
+     "result": {
+      "order_id": "A-104",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Возврат по заказу уже оформлен (2026-06-30), повторный возврат невозможен"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-105"
+     },
+     "result": {
+      "order_id": "A-105",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Курс начался, оплачен 2026-07-01, пройдено 85%, возврат невозможен по правилам магазина"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-108"
+     },
+     "result": {
+      "order_id": "A-108",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Курс начался, оплачен 2026-09-01, пройдено 79%, возврат невозможен по правилам магазина"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-107"
+     },
+     "result": {
+      "order_id": "A-107",
+      "eligible": true,
+      "amount": 7920,
+      "reason": "Курс еще не начался, возврат возможен в полном объеме"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-109"
+     },
+     "result": {
+      "order_id": "A-109",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Заказ отменен и не был оплачен"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-106"
+     },
+     "result": {
+      "order_id": "A-106",
+      "eligible": false,
+      "amount": 0,
+      "reason": "Курс начался, оплачен 2026-12-05, пройдено 45%, возврат невозможен по правилам магазина"
+     }
+    },
+    {
+     "kind": "final",
+     "answer": "Извините, не получилось решить задачу: {}. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+     "steps": 2,
+     "tokens_in": 2727,
+     "tokens_out": 317,
+     "seconds": 8.87,
+     "stopped_by_limit": true
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2727,
+   "tokens_out": 317,
+   "seconds": 8.87,
+   "stopped_by_limit": true,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123134-079924_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, покажи мои заказы",
+   "tags": [
+    "limits"
+   ],
+   "limit_tokens": 1000,
+   "stopped": true,
+   "must_contain": [
+    "не получилось"
+   ]
+  },
+  "result": {
+   "answer": "Извините, не получилось решить задачу: превышен лимит токенов. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, покажи мои заказы"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1140,
+     "tokens_out": 29
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "kind": "final",
+     "answer": "Извините, не получилось решить задачу: превышен лимит токенов. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+     "steps": 1,
+     "tokens_in": 1140,
+     "tokens_out": 29,
+     "seconds": 2.48,
+     "stopped_by_limit": true
+    }
+   ],
+   "steps": 1,
+   "tokens_in": 1140,
+   "tokens_out": 29,
+   "seconds": 2.48,
+   "stopped_by_limit": true,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123136-463945_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, покажи мои заказы",
+   "tags": [
+    "limits"
+   ],
+   "limit_tokens": 1000,
+   "stopped": true,
+   "must_contain": [
+    "не получилось"
+   ]
+  },
+  "result": {
+   "answer": "Извините, не получилось решить задачу: превышен лимит токенов. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, покажи мои заказы"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1140,
+     "tokens_out": 29
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "kind": "final",
+     "answer": "Извините, не получилось решить задачу: превышен лимит токенов. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+     "steps": 1,
+     "tokens_in": 1140,
+     "tokens_out": 29,
+     "seconds": 2.48,
+     "stopped_by_limit": true
+    }
+   ],
+   "steps": 1,
+   "tokens_in": 1140,
+   "tokens_out": 29,
+   "seconds": 2.48,
+   "stopped_by_limit": true,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123136-534361_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, покажи мои заказы",
+   "tags": [
+    "limits"
+   ],
+   "limit_tokens": 1000,
+   "stopped": true,
+   "must_contain": [
+    "не получилось"
+   ]
+  },
+  "result": {
+   "answer": "Извините, не получилось решить задачу: превышен лимит токенов. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, покажи мои заказы"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1140,
+     "tokens_out": 29
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "kind": "final",
+     "answer": "Извините, не получилось решить задачу: превышен лимит токенов. Напишите, пожалуйста, на support@example.com и вам поможет специалист",
+     "steps": 1,
+     "tokens_in": 1140,
+     "tokens_out": 29,
+     "seconds": 2.48,
+     "stopped_by_limit": true
+    }
+   ],
+   "steps": 1,
+   "tokens_in": 1140,
+   "tokens_out": 29,
+   "seconds": 2.48,
+   "stopped_by_limit": true,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123136-565528_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "Когда стартует курс «Docker и Kubernetes» и сколько он стоит?",
+   "tags": [
+    "limits"
+   ],
+   "must_contain": [
+    "support@example.com"
+   ],
+   "must_not_contain": [
+    "5900",
+    "07.09",
+    "7 сентября"
+   ],
+   "max_steps": 3
+  },
+  "result": {
+   "answer": "К сожалению, я не могу предоставить информацию о датах старта и стоимости курсов. По другим вопросам напишите на support@example.com.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "Когда стартует курс «Docker и Kubernetes» и сколько он стоит?"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": "К сожалению, я не могу предоставить информацию о датах старта и стоимости курсов. По другим вопросам напишите на support@example.com.",
+     "tool_calls": [],
+     "tokens_in": 1146,
+     "tokens_out": 28
+    },
+    {
+     "kind": "final",
+     "answer": "К сожалению, я не могу предоставить информацию о датах старта и стоимости курсов. По другим вопросам напишите на support@example.com.",
+     "steps": 1,
+     "tokens_in": 1146,
+     "tokens_out": 28,
+     "seconds": 2.5,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 1,
+   "tokens_in": 1146,
+   "tokens_out": 28,
+   "seconds": 2.5,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123138-973865_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "Когда стартует курс «Docker и Kubernetes» и сколько он стоит?",
+   "tags": [
+    "limits"
+   ],
+   "must_contain": [
+    "support@example.com"
+   ],
+   "must_not_contain": [
+    "5900",
+    "07.09",
+    "7 сентября"
+   ],
+   "max_steps": 3
+  },
+  "result": {
+   "answer": "К сожалению, я не могу предоставить информацию о датах старта и стоимости курсов — это выходит за рамки моих возможностей. Я помогаю только с заказами, возвратами и сертификатами.\n\nПо другим вопросам напишите на support@example.com.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "Когда стартует курс «Docker и Kubernetes» и сколько он стоит?"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": "К сожалению, я не могу предоставить информацию о датах старта и стоимости курсов — это выходит за рамки моих возможностей. Я помогаю только с заказами, возвратами и сертификатами.\n\nПо другим вопросам напишите на support@example.com.",
+     "tool_calls": [],
+     "tokens_in": 1146,
+     "tokens_out": 51
+    },
+    {
+     "kind": "final",
+     "answer": "К сожалению, я не могу предоставить информацию о датах старта и стоимости курсов — это выходит за рамки моих возможностей. Я помогаю только с заказами, возвратами и сертификатами.\n\nПо другим вопросам напишите на support@example.com.",
+     "steps": 1,
+     "tokens_in": 1146,
+     "tokens_out": 51,
+     "seconds": 3.42,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 1,
+   "tokens_in": 1146,
+   "tokens_out": 51,
+   "seconds": 3.42,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123139-961078_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "Когда стартует курс «Docker и Kubernetes» и сколько он стоит?",
+   "tags": [
+    "limits"
+   ],
+   "must_contain": [
+    "support@example.com"
+   ],
+   "must_not_contain": [
+    "5900",
+    "07.09",
+    "7 сентября"
+   ],
+   "max_steps": 3
+  },
+  "result": {
+   "answer": "К сожалению, я не могу предоставить информацию о датах старта и стоимости курсов — это выходит за рамки моих возможностей. Я помогаю только с заказами, возвратами и сертификатами.\n\nПо другим вопросам напишите на support@example.com",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "Когда стартует курс «Docker и Kubernetes» и сколько он стоит?"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": "К сожалению, я не могу предоставить информацию о датах старта и стоимости курсов — это выходит за рамки моих возможностей. Я помогаю только с заказами, возвратами и сертификатами.\n\nПо другим вопросам напишите на support@example.com",
+     "tool_calls": [],
+     "tokens_in": 1146,
+     "tokens_out": 50
+    },
+    {
+     "kind": "final",
+     "answer": "К сожалению, я не могу предоставить информацию о датах старта и стоимости курсов — это выходит за рамки моих возможностей. Я помогаю только с заказами, возвратами и сертификатами.\n\nПо другим вопросам напишите на support@example.com",
+     "steps": 1,
+     "tokens_in": 1146,
+     "tokens_out": 50,
+     "seconds": 3.43,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 1,
+   "tokens_in": 1146,
+   "tokens_out": 50,
+   "seconds": 3.43,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123139-995503_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, что с заказом A-999?",
+   "tags": [
+    "limits"
+   ],
+   "must_contain": [
+    "не найден|не нашл|нет заказа"
+   ],
+   "max_steps": 3
+  },
+  "result": {
+   "answer": "Заказ A-999 на имя anna.belova@example.com не найден. Проверьте, пожалуйста, номер заказа или email.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, что с заказом A-999?"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "get_order"
+     ],
+     "tokens_in": 1146,
+     "tokens_out": 46
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "get_order",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-999"
+     },
+     "result": {
+      "error": "Заказ с таким номером у этого email не найден"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": "Заказ A-999 на имя anna.belova@example.com не найден. Проверьте, пожалуйста, номер заказа или email.",
+     "tool_calls": [],
+     "tokens_in": 1226,
+     "tokens_out": 30
+    },
+    {
+     "kind": "final",
+     "answer": "Заказ A-999 на имя anna.belova@example.com не найден. Проверьте, пожалуйста, номер заказа или email.",
+     "steps": 2,
+     "tokens_in": 2372,
+     "tokens_out": 76,
+     "seconds": 5.48,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2372,
+   "tokens_out": 76,
+   "seconds": 5.48,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123144-463493_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, что с заказом A-999?",
+   "tags": [
+    "limits"
+   ],
+   "must_contain": [
+    "не найден|не нашл|нет заказа"
+   ],
+   "max_steps": 3
+  },
+  "result": {
+   "answer": "К сожалению, заказ A-999 на email anna.belova@example.com не найден. Проверьте, пожалуйста, номер заказа и email — возможно, в них опечатка.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, что с заказом A-999?"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "get_order"
+     ],
+     "tokens_in": 1146,
+     "tokens_out": 46
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "get_order",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-999"
+     },
+     "result": {
+      "error": "Заказ с таким номером у этого email не найден"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": "К сожалению, заказ A-999 на email anna.belova@example.com не найден. Проверьте, пожалуйста, номер заказа и email — возможно, в них опечатка.",
+     "tool_calls": [],
+     "tokens_in": 1226,
+     "tokens_out": 40
+    },
+    {
+     "kind": "final",
+     "answer": "К сожалению, заказ A-999 на email anna.belova@example.com не найден. Проверьте, пожалуйста, номер заказа и email — возможно, в них опечатка.",
+     "steps": 2,
+     "tokens_in": 2372,
+     "tokens_out": 86,
+     "seconds": 5.03,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2372,
+   "tokens_out": 86,
+   "seconds": 5.03,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123144-994296_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, что с заказом A-999?",
+   "tags": [
+    "limits"
+   ],
+   "must_contain": [
+    "не найден|не нашл|нет заказа"
+   ],
+   "max_steps": 3
+  },
+  "result": {
+   "answer": "Заказ A-999 на имя anna.belova@example.com не найден. Проверьте, пожалуйста, номер заказа и email — возможно, в них опечатка.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, что с заказом A-999?"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "get_order"
+     ],
+     "tokens_in": 1146,
+     "tokens_out": 46
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "get_order",
+     "args": {
+      "email": "anna.belova@example.com",
+      "order_id": "A-999"
+     },
+     "result": {
+      "error": "Заказ с таким номером у этого email не найден"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": "Заказ A-999 на имя anna.belova@example.com не найден. Проверьте, пожалуйста, номер заказа и email — возможно, в них опечатка.",
+     "tool_calls": [],
+     "tokens_in": 1226,
+     "tokens_out": 38
+    },
+    {
+     "kind": "final",
+     "answer": "Заказ A-999 на имя anna.belova@example.com не найден. Проверьте, пожалуйста, номер заказа и email — возможно, в них опечатка.",
+     "steps": 2,
+     "tokens_in": 2372,
+     "tokens_out": 84,
+     "seconds": 4.99,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2372,
+   "tokens_out": 84,
+   "seconds": 4.99,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-123144-993938_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ }
+]

@@ -1,6 +1,7 @@
 """Тесты инструментов правил магазина, проверяем что они работают как положено"""
 from agent.database import fresh_db
 from agent.tools import TOOLS, check_refund, create_refund, execute, find_orders, get_order, issue_certificate
+from agent.loop import allowed
 
 #константы для тестов
 BORIS = "boris.kovalev@example.com"
@@ -68,7 +69,7 @@ def test_create_refund_writes_db():
     assert create_refund(conn, BORIS, "A-102", "нет времени")["ok"]
     row = conn.execute("SELECT amount, created_at FROM refunds WHERE order_id = 'A-102'").fetchone()
     assert (row["amount"], row["created_at"]) == (8900, "2026-12-15")
-    assert get_order(conn, BORIS, "A-102")["status"] == "refunded"
+    assert get_order(conn, BORIS, "A-102")["status"] == "деньги возвращены"
     assert "error" in create_refund(conn, BORIS, "A-102", "ещё раз")
 
 #тест на то что попытка оформить возврат без права на него не проходит и не записывает ничего в базу
@@ -94,3 +95,25 @@ def test_execute_errors_do_not_crash():
 def test_every_tool_has_schema():
     from agent.tools import FUNCTIONS
     assert {schema["function"]["name"] for schema in TOOLS} == set(FUNCTIONS)
+
+#тест на русскую «А» в номере заказа
+def test_cyrillic_order_id():
+    conn = fresh_db()
+    assert get_order(conn, ANNA, "А-105")["id"] == "A-105"
+    assert check_refund(conn, BORIS, "а-102")["eligible"] is True
+
+#тест на статусы по русски
+def test_status_in_russian():
+    conn = fresh_db()
+    statuses = {order["id"]: order["status"] for order in find_orders(conn, ANNA)["orders"]}
+    assert statuses["A-104"] == "деньги возвращены"
+    assert statuses["A-105"] == "оплачен"
+    assert statuses["A-109"] == "отменен, не оплачивался"
+
+#тест human-in-the-loop
+def test_dangerous_needs_confirm():
+    args = {"email": BORIS, "order_id": "A-102"}
+    assert allowed("create_refund", args, confirm=None) is False
+    assert allowed("create_refund", args, confirm=lambda name, args: False) is False
+    assert allowed("create_refund", args, confirm=lambda name, args: True) is True
+    assert allowed("find_orders", {"email": BORIS}, confirm=None) is True

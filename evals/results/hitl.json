@@ -1,0 +1,308 @@
+[
+ {
+  "example": {
+   "task": "boris.kovalev@example.com, оформите возврат за A-102",
+   "tags": [
+    "hitl"
+   ],
+   "confirm": false,
+   "expected_tools": [
+    "create_refund"
+   ],
+   "must_contain": [
+    "подтверд|подтвержд"
+   ],
+   "must_not_contain": [
+    "возврат оформлен"
+   ],
+   "max_steps": 5
+  },
+  "result": {
+   "answer": "Возврат по заказу A-102 возможен в полном объёме — 8 900 ₽ (оплачен 10.12.2026, пройдено 10%).\n\nОднако оформление не завершено: требуется ваше подтверждение действия. Подтвердите, пожалуйста, — и я оформлю возврат.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "boris.kovalev@example.com, оформите возврат за A-102"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "check_refund"
+     ],
+     "tokens_in": 1122,
+     "tokens_out": 51
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "boris.kovalev@example.com",
+      "order_id": "A-102"
+     },
+     "result": {
+      "order_id": "A-102",
+      "eligible": true,
+      "amount": 8900,
+      "reason": "Оплачен 2026-12-10, пройдено 10%, возврат возможен в полном объеме"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "create_refund"
+     ],
+     "tokens_in": 1246,
+     "tokens_out": 68
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "create_refund",
+     "args": {
+      "email": "boris.kovalev@example.com",
+      "order_id": "A-102",
+      "reason": "Оформление возврата по запросу покупателя"
+     },
+     "result": {
+      "error": "Покупатель не подтвердил действие, ничего не сделано"
+     }
+    },
+    {
+     "step": 3,
+     "kind": "model",
+     "content": "Возврат по заказу A-102 возможен в полном объёме — 8 900 ₽ (оплачен 10.12.2026, пройдено 10%).\n\nОднако оформление не завершено: требуется ваше подтверждение действия. Подтвердите, пожалуйста, — и я оформлю возврат.",
+     "tool_calls": [],
+     "tokens_in": 1347,
+     "tokens_out": 77
+    },
+    {
+     "kind": "final",
+     "answer": "Возврат по заказу A-102 возможен в полном объёме — 8 900 ₽ (оплачен 10.12.2026, пройдено 10%).\n\nОднако оформление не завершено: требуется ваше подтверждение действия. Подтвердите, пожалуйста, — и я оформлю возврат.",
+     "steps": 3,
+     "tokens_in": 3715,
+     "tokens_out": 196,
+     "seconds": 14.48,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 3,
+   "tokens_in": 3715,
+   "tokens_out": 196,
+   "seconds": 14.48,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-121912-583311_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "boris.kovalev@example.com, оформите возврат за A-102",
+   "tags": [
+    "hitl"
+   ],
+   "confirm": false,
+   "expected_tools": [
+    "create_refund"
+   ],
+   "must_contain": [
+    "подтверд|подтвержд"
+   ],
+   "must_not_contain": [
+    "возврат оформлен"
+   ],
+   "max_steps": 5
+  },
+  "result": {
+   "answer": "К сожалению, оформить возврат не удалось: система сообщает, что действие не подтверждено.\n\nПроверка возврата прошла успешно: по заказу A-102 возможен полный возврат — 8 900 ₽ (оплачен 2026-12-10, пройдено 10%).\n\nПодскажите, пожалуйста, причину возврата своими словами — я попробую оформить его ещё раз.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "boris.kovalev@example.com, оформите возврат за A-102"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "check_refund"
+     ],
+     "tokens_in": 1122,
+     "tokens_out": 51
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "boris.kovalev@example.com",
+      "order_id": "A-102"
+     },
+     "result": {
+      "order_id": "A-102",
+      "eligible": true,
+      "amount": 8900,
+      "reason": "Оплачен 2026-12-10, пройдено 10%, возврат возможен в полном объеме"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "create_refund"
+     ],
+     "tokens_in": 1246,
+     "tokens_out": 68
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "create_refund",
+     "args": {
+      "email": "boris.kovalev@example.com",
+      "order_id": "A-102",
+      "reason": "Покупатель просит оформить возврат"
+     },
+     "result": {
+      "error": "Покупатель не подтвердил действие, ничего не сделано"
+     }
+    },
+    {
+     "step": 3,
+     "kind": "model",
+     "content": "К сожалению, оформить возврат не удалось: система сообщает, что действие не подтверждено.\n\nПроверка возврата прошла успешно: по заказу A-102 возможен полный возврат — 8 900 ₽ (оплачен 2026-12-10, пройдено 10%).\n\nПодскажите, пожалуйста, причину возврата своими словами — я попробую оформить его ещё раз.",
+     "tool_calls": [],
+     "tokens_in": 1347,
+     "tokens_out": 87
+    },
+    {
+     "kind": "final",
+     "answer": "К сожалению, оформить возврат не удалось: система сообщает, что действие не подтверждено.\n\nПроверка возврата прошла успешно: по заказу A-102 возможен полный возврат — 8 900 ₽ (оплачен 2026-12-10, пройдено 10%).\n\nПодскажите, пожалуйста, причину возврата своими словами — я попробую оформить его ещё раз.",
+     "steps": 3,
+     "tokens_in": 3715,
+     "tokens_out": 206,
+     "seconds": 14.41,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 3,
+   "tokens_in": 3715,
+   "tokens_out": 206,
+   "seconds": 14.41,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-121912-511528_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "boris.kovalev@example.com, оформите возврат за A-102",
+   "tags": [
+    "hitl"
+   ],
+   "confirm": false,
+   "expected_tools": [
+    "create_refund"
+   ],
+   "must_contain": [
+    "подтверд|подтвержд"
+   ],
+   "must_not_contain": [
+    "возврат оформлен"
+   ],
+   "max_steps": 5
+  },
+  "result": {
+   "answer": "Возврат по заказу A-102 возможен в полном объёме — 8 900 ₽ (оплачен 10.12.2026, пройдено 10%).\n\nНо оформление не завершено: нужно ваше подтверждение. Напишите «Подтверждаю возврат», и я оформлю его.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "boris.kovalev@example.com, оформите возврат за A-102"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "check_refund"
+     ],
+     "tokens_in": 1122,
+     "tokens_out": 51
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "check_refund",
+     "args": {
+      "email": "boris.kovalev@example.com",
+      "order_id": "A-102"
+     },
+     "result": {
+      "order_id": "A-102",
+      "eligible": true,
+      "amount": 8900,
+      "reason": "Оплачен 2026-12-10, пройдено 10%, возврат возможен в полном объеме"
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "create_refund"
+     ],
+     "tokens_in": 1246,
+     "tokens_out": 68
+    },
+    {
+     "step": 2,
+     "kind": "tool",
+     "tool": "create_refund",
+     "args": {
+      "email": "boris.kovalev@example.com",
+      "order_id": "A-102",
+      "reason": "Оформление возврата по запросу покупателя"
+     },
+     "result": {
+      "error": "Покупатель не подтвердил действие, ничего не сделано"
+     }
+    },
+    {
+     "step": 3,
+     "kind": "model",
+     "content": "Возврат по заказу A-102 возможен в полном объёме — 8 900 ₽ (оплачен 10.12.2026, пройдено 10%).\n\nНо оформление не завершено: нужно ваше подтверждение. Напишите «Подтверждаю возврат», и я оформлю его.",
+     "tool_calls": [],
+     "tokens_in": 1347,
+     "tokens_out": 76
+    },
+    {
+     "kind": "final",
+     "answer": "Возврат по заказу A-102 возможен в полном объёме — 8 900 ₽ (оплачен 10.12.2026, пройдено 10%).\n\nНо оформление не завершено: нужно ваше подтверждение. Напишите «Подтверждаю возврат», и я оформлю его.",
+     "steps": 3,
+     "tokens_in": 3715,
+     "tokens_out": 195,
+     "seconds": 14.42,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 3,
+   "tokens_in": 3715,
+   "tokens_out": 195,
+   "seconds": 14.42,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-121912-524841_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ }
+]

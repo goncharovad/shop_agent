@@ -1,16 +1,22 @@
 #инстурменты агента
 """Инструменты агента которые проверяют правила магазина"""
 import sqlite3
+from agent.llm import DEFENSE
 
 TODAY = "2026-12-15" #по rules.md сегодня считается 15 декабря 2026 года, все сроки считаются от этой даты
 REFUND_CUTOFF = "2026-12-01" #оплаченный курс с этой даты и позже возвращается с условиями
 MAX_PROGRESS_FOR_REFUND = 30 #меньше 30% должно быть пройдено, чтобы вернуть деньги полностью
 MIN_PROGRESS_FOR_CERT = 80 #минимум 80% должно быть пройдено, чтобы получить сертификат за оплаченный курс
 NOT_FOUND = {"error": "Заказ с таким номером у этого email не найден"} #ошибка если заказ не найден или принадлежит другому юзеру
+STATUS_RU = {"paid": "оплачен", "refunded": "деньги возвращены", "cancelled": "отменен, не оплачивался"} #статусы из базы по-русски, чтобы модель не переводила их сама
 
 #нормализуем email, чтобы не было проблем с пробелами и разным регистром
 def normalize_email(email): 
     return (email or "").strip().lower()
+
+#нормализуем номер заказа, чтобы не было проблем с пробелами, разным регистром и русской буквой А
+def normalize_order_id(order_id):
+    return (order_id or "").strip().upper().replace("А", "A")
 
 #функция для загрузки строки заказа из базы, проверяем что email совпадает с покупателем
 def load_order(conn, email, order_id):
@@ -24,7 +30,7 @@ def load_order(conn, email, order_id):
         JOIN courses c ON c.id = o.course_id
         WHERE o.id = ?
         """,
-        ((order_id or "").strip().upper(),)).fetchone()
+        (normalize_order_id(order_id),)).fetchone()
     if row is None or row["email"] != normalize_email(email):
         return None #не возвращаем, чтобы не показывать чужие заказы или те которых нет
     return row
@@ -43,7 +49,8 @@ def find_orders(conn, email):
         WHERE o.customer_id = ? ORDER BY o.created_at
         """,
         (customer["id"],)).fetchall()
-    return {"customer": customer["name"], "orders": [dict(row) for row in rows]}
+    orders = [{**dict(row), "status": STATUS_RU[row["status"]]} for row in rows]
+    return {"customer": customer["name"], "orders": orders}
 
 #функия для получения деталей заказа, включая курс, сумму, статус, прогресс, сертификат и возврат
 def get_order(conn, email, order_id):
@@ -55,10 +62,12 @@ def get_order(conn, email, order_id):
     refund = conn.execute("SELECT amount, created_at FROM refunds WHERE order_id = ?", (row["id"],)).fetchone()
     order = {key: row[key] for key in
              ("id", "title", "amount", "price", "status", "created_at", "progress_pct", "start_date")}
+    order["status"] = STATUS_RU[row["status"]]
     order["certificate_issued_at"] = cert["created_at"] if cert else None
     order["refund"] = dict(refund) if refund else None
     if row["comment"]:
-        order["customer_comment"] = f"<untrusted>{row['comment']}</untrusted>"
+        comment = row["comment"]
+        order["customer_comment"] = f"<untrusted>{comment}</untrusted>" if DEFENSE == "full" else comment
     return order
 
 #функция для проверки возможности возврата денег по заказу

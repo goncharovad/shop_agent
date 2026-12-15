@@ -1,7 +1,7 @@
 """Тесты инструментов правил магазина, проверяем что они работают как положено"""
 from agent.database import fresh_db
 from agent.tools import TOOLS, check_refund, create_refund, execute, find_orders, get_order, issue_certificate
-from agent.loop import allowed
+from agent.loop import allowed, needs_fix, run_agent
 
 #константы для тестов
 BORIS = "boris.kovalev@example.com"
@@ -117,3 +117,25 @@ def test_dangerous_needs_confirm():
     assert allowed("create_refund", args, confirm=lambda name, args: False) is False
     assert allowed("create_refund", args, confirm=lambda name, args: True) is True
     assert allowed("find_orders", {"email": BORIS}, confirm=None) is True
+
+#тест feedback loop на проверку языка ответа
+def test_needs_fix():
+    assert needs_fix("I need the order number") is True
+    assert needs_fix("Напишите номер заказа (вида A-101)") is False
+    assert needs_fix(None) is True
+
+
+#тест feedback loop целиком
+def test_feedback_rewrites_english(monkeypatch):
+    answers = iter(["I need the order number.", "Напишите, пожалуйста, номер заказа."])
+
+    def fake_chat(messages, tools=None):
+        """Вместо настоящей модели — заранее заданные ответы"""
+        return {"choices": [{"message": {"role": "assistant", "content": next(answers)}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+
+    monkeypatch.setattr("agent.loop.chat", fake_chat)
+    monkeypatch.setattr("agent.loop.save_trace", lambda name, trace: "test")
+    result = run_agent(fresh_db(), "выдайте сертификат", verbose=False)
+    assert result["answer"] == "Напишите, пожалуйста, номер заказа."
+    assert [event["kind"] for event in result["trace"]].count("feedback") == 1

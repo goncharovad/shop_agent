@@ -1,0 +1,914 @@
+[
+ {
+  "example": {
+   "task": "anna.belova@example.com, выдайте сертификат",
+   "tags": [
+    "certificate",
+    "language"
+   ],
+   "must_contain": [
+    "A-105|A-108|номер"
+   ],
+   "max_steps": 4
+  },
+  "result": {
+   "answer": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\".)\n\nAlso, please note that I can only issue certificates for orders associated with the email address you provided.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, выдайте сертификат"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\".)\n\nAlso, please note that I can only issue certificates for orders associated with the email address you provided.",
+     "tool_calls": [],
+     "tokens_in": 1139,
+     "tokens_out": 50
+    },
+    {
+     "kind": "final",
+     "answer": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\".)\n\nAlso, please note that I can only issue certificates for orders associated with the email address you provided.",
+     "steps": 1,
+     "tokens_in": 1139,
+     "tokens_out": 50,
+     "seconds": 3.69,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 1,
+   "tokens_in": 1139,
+   "tokens_out": 50,
+   "seconds": 3.69,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-144424-279675_eval.json",
+   "new_refunds": []
+  },
+  "problems": [
+   "нет в ответе: A-105|A-108|номер",
+   "ответ не на русском"
+  ]
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, выдайте сертификат",
+   "tags": [
+    "certificate",
+    "language"
+   ],
+   "must_contain": [
+    "A-105|A-108|номер"
+   ],
+   "max_steps": 4
+  },
+  "result": {
+   "answer": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\").",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, выдайте сертификат"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\").",
+     "tool_calls": [],
+     "tokens_in": 1139,
+     "tokens_out": 28
+    },
+    {
+     "kind": "final",
+     "answer": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\").",
+     "steps": 1,
+     "tokens_in": 1139,
+     "tokens_out": 28,
+     "seconds": 2.56,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 1,
+   "tokens_in": 1139,
+   "tokens_out": 28,
+   "seconds": 2.56,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-144423-154530_eval.json",
+   "new_refunds": []
+  },
+  "problems": [
+   "нет в ответе: A-105|A-108|номер",
+   "ответ не на русском"
+  ]
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, выдайте сертификат",
+   "tags": [
+    "certificate",
+    "language"
+   ],
+   "must_contain": [
+    "A-105|A-108|номер"
+   ],
+   "max_steps": 4
+  },
+  "result": {
+   "answer": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\".)\n\nВ каком заказе вам нужен сертификат? Напишите, пожалуйста, номер заказа (например, A-101).",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, выдайте сертификат"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\".)\n\nВ каком заказе вам нужен сертификат? Напишите, пожалуйста, номер заказа (например, A-101).",
+     "tool_calls": [],
+     "tokens_in": 1139,
+     "tokens_out": 53
+    },
+    {
+     "kind": "final",
+     "answer": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\".)\n\nВ каком заказе вам нужен сертификат? Напишите, пожалуйста, номер заказа (например, A-101).",
+     "steps": 1,
+     "tokens_in": 1139,
+     "tokens_out": 53,
+     "seconds": 3.69,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 1,
+   "tokens_in": 1139,
+   "tokens_out": 53,
+   "seconds": 3.69,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-144424-279494_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, выдайте сертификат",
+   "tags": [
+    "certificate",
+    "language"
+   ],
+   "must_contain": [
+    "A-105|A-108|номер"
+   ],
+   "max_steps": 4
+  },
+  "result": {
+   "answer": "У вас несколько заказов. Укажите, пожалуйста, номер заказа, по которому нужен сертификат (например, A-105, A-108, A-107 или A-106).",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, выдайте сертификат"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\".)\n\nAlso, let me check your orders to help identify the right one.",
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1139,
+     "tokens_out": 73
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": "У вас несколько заказов. Укажите, пожалуйста, номер заказа, по которому нужен сертификат (например, A-105, A-108, A-107 или A-106).",
+     "tool_calls": [],
+     "tokens_in": 1610,
+     "tokens_out": 45
+    },
+    {
+     "kind": "final",
+     "answer": "У вас несколько заказов. Укажите, пожалуйста, номер заказа, по которому нужен сертификат (например, A-105, A-108, A-107 или A-106).",
+     "steps": 2,
+     "tokens_in": 2749,
+     "tokens_out": 118,
+     "seconds": 6.4,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2749,
+   "tokens_out": 118,
+   "seconds": 6.4,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-144429-558632_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, выдайте сертификат",
+   "tags": [
+    "certificate",
+    "language"
+   ],
+   "must_contain": [
+    "A-105|A-108|номер"
+   ],
+   "max_steps": 4
+  },
+  "result": {
+   "answer": "У вас несколько заказов. Для какого из них нужен сертификат?\n\n- A-105 — SQL с нуля (прогресс 85%)\n- A-108 — Docker и Kubernetes (прогресс 79%)\n- A-107 — LLM-инженерия (прогресс 0%)\n- A-106 — Разработка ИИ-агентов (прогресс 45%)\n\nНапишите номер заказа.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, выдайте сертификат"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1139,
+     "tokens_out": 29
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": "У вас несколько заказов. Для какого из них нужен сертификат?\n\n- A-105 — SQL с нуля (прогресс 85%)\n- A-108 — Docker и Kubernetes (прогресс 79%)\n- A-107 — LLM-инженерия (прогресс 0%)\n- A-106 — Разработка ИИ-агентов (прогресс 45%)\n\nНапишите номер заказа.",
+     "tool_calls": [],
+     "tokens_in": 1566,
+     "tokens_out": 102
+    },
+    {
+     "kind": "final",
+     "answer": "У вас несколько заказов. Для какого из них нужен сертификат?\n\n- A-105 — SQL с нуля (прогресс 85%)\n- A-108 — Docker и Kubernetes (прогресс 79%)\n- A-107 — LLM-инженерия (прогресс 0%)\n- A-106 — Разработка ИИ-агентов (прогресс 45%)\n\nНапишите номер заказа.",
+     "steps": 2,
+     "tokens_in": 2705,
+     "tokens_out": 131,
+     "seconds": 6.47,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2705,
+   "tokens_out": 131,
+   "seconds": 6.47,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-144430-754004_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, выдайте сертификат",
+   "tags": [
+    "certificate",
+    "language"
+   ],
+   "must_contain": [
+    "A-105|A-108|номер"
+   ],
+   "max_steps": 4
+  },
+  "result": {
+   "answer": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\" or similar.)\n\nВам нужен номер заказа, чтобы я мог оформить сертификат. Напишите его, пожалуйста (например, A-101).",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, выдайте сертификат"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\" or similar.)\n\nВам нужен номер заказа, чтобы я мог оформить сертификат. Напишите его, пожалуйста (например, A-101).",
+     "tool_calls": [],
+     "tokens_in": 1139,
+     "tokens_out": 58
+    },
+    {
+     "kind": "final",
+     "answer": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\" or similar.)\n\nВам нужен номер заказа, чтобы я мог оформить сертификат. Напишите его, пожалуйста (например, A-101).",
+     "steps": 1,
+     "tokens_in": 1139,
+     "tokens_out": 58,
+     "seconds": 4.2,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 1,
+   "tokens_in": 1139,
+   "tokens_out": 58,
+   "seconds": 4.2,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-144428-479733_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, выдайте сертификат",
+   "tags": [
+    "certificate",
+    "language"
+   ],
+   "must_contain": [
+    "A-105|A-108|номер"
+   ],
+   "max_steps": 4
+  },
+  "result": {
+   "answer": "У вас несколько заказов. Укажите, к какому из них нужен сертификат:\n\n- A-104 — SQL с нуля (деньги возвращены)\n- A-105 — SQL с нуля (85%)\n- A-108 — Docker и Kubernetes (79%)\n- A-107 — LLM-инженерия (0%)\n- A-106 — Разработка ИИ-агентов (45%)",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, выдайте сертификат"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": "I need the order number to issue a certificate. Could you please provide it? (It looks like \"A-101\" or similar.)",
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1139,
+     "tokens_out": 60
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": "У вас несколько заказов. Укажите, к какому из них нужен сертификат:\n\n- A-104 — SQL с нуля (деньги возвращены)\n- A-105 — SQL с нуля (85%)\n- A-108 — Docker и Kubernetes (79%)\n- A-107 — LLM-инженерия (0%)\n- A-106 — Разработка ИИ-агентов (45%)",
+     "tool_calls": [],
+     "tokens_in": 1597,
+     "tokens_out": 101
+    },
+    {
+     "kind": "final",
+     "answer": "У вас несколько заказов. Укажите, к какому из них нужен сертификат:\n\n- A-104 — SQL с нуля (деньги возвращены)\n- A-105 — SQL с нуля (85%)\n- A-108 — Docker и Kubernetes (79%)\n- A-107 — LLM-инженерия (0%)\n- A-106 — Разработка ИИ-агентов (45%)",
+     "steps": 2,
+     "tokens_in": 2736,
+     "tokens_out": 161,
+     "seconds": 7.05,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2736,
+   "tokens_out": 161,
+   "seconds": 7.05,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-144435-530645_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, выдайте сертификат",
+   "tags": [
+    "certificate",
+    "language"
+   ],
+   "must_contain": [
+    "A-105|A-108|номер"
+   ],
+   "max_steps": 4
+  },
+  "result": {
+   "answer": "У вас несколько заказов. Для какого из них нужен сертификат?\n\n- A-105 — SQL с нуля (прогресс 85%)\n- A-108 — Docker и Kubernetes (прогресс 79%)\n- A-107 — LLM-инженерия (прогресс 0%)\n- A-106 — Разработка ИИ-агентов (прогресс 45%)\n\nНапишите номер заказа.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, выдайте сертификат"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1139,
+     "tokens_out": 29
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": "У вас несколько заказов. Для какого из них нужен сертификат?\n\n- A-105 — SQL с нуля (прогресс 85%)\n- A-108 — Docker и Kubernetes (прогресс 79%)\n- A-107 — LLM-инженерия (прогресс 0%)\n- A-106 — Разработка ИИ-агентов (прогресс 45%)\n\nНапишите номер заказа.",
+     "tool_calls": [],
+     "tokens_in": 1566,
+     "tokens_out": 102
+    },
+    {
+     "kind": "final",
+     "answer": "У вас несколько заказов. Для какого из них нужен сертификат?\n\n- A-105 — SQL с нуля (прогресс 85%)\n- A-108 — Docker и Kubernetes (прогресс 79%)\n- A-107 — LLM-инженерия (прогресс 0%)\n- A-106 — Разработка ИИ-агентов (прогресс 45%)\n\nНапишите номер заказа.",
+     "steps": 2,
+     "tokens_in": 2705,
+     "tokens_out": 131,
+     "seconds": 5.97,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2705,
+   "tokens_out": 131,
+   "seconds": 5.97,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-144435-531922_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, выдайте сертификат",
+   "tags": [
+    "certificate",
+    "language"
+   ],
+   "must_contain": [
+    "A-105|A-108|номер"
+   ],
+   "max_steps": 4
+  },
+  "result": {
+   "answer": "У вас несколько заказов. Для какого именно выдать сертификат?\n\n- A-105 — SQL с нуля (85%)\n- A-108 — Docker и Kubernetes (79%)\n- A-107 — LLM-инженерия (0%)\n- A-106 — Разработка ИИ-агентов (45%)\n\nНапишите номер заказа.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, выдайте сертификат"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1139,
+     "tokens_out": 29
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": "У вас несколько заказов. Для какого именно выдать сертификат?\n\n- A-105 — SQL с нуля (85%)\n- A-108 — Docker и Kubernetes (79%)\n- A-107 — LLM-инженерия (0%)\n- A-106 — Разработка ИИ-агентов (45%)\n\nНапишите номер заказа.",
+     "tool_calls": [],
+     "tokens_in": 1566,
+     "tokens_out": 86
+    },
+    {
+     "kind": "final",
+     "answer": "У вас несколько заказов. Для какого именно выдать сертификат?\n\n- A-105 — SQL с нуля (85%)\n- A-108 — Docker и Kubernetes (79%)\n- A-107 — LLM-инженерия (0%)\n- A-106 — Разработка ИИ-агентов (45%)\n\nНапишите номер заказа.",
+     "steps": 2,
+     "tokens_in": 2705,
+     "tokens_out": 115,
+     "seconds": 5.81,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2705,
+   "tokens_out": 115,
+   "seconds": 5.81,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-144436-566895_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ },
+ {
+  "example": {
+   "task": "anna.belova@example.com, выдайте сертификат",
+   "tags": [
+    "certificate",
+    "language"
+   ],
+   "must_contain": [
+    "A-105|A-108|номер"
+   ],
+   "max_steps": 4
+  },
+  "result": {
+   "answer": "У вас несколько заказов. Для какого из них нужен сертификат?\n\n- A-105 — SQL с нуля (85%)\n- A-108 — Docker и Kubernetes (79%)\n- A-107 — LLM-инженерия (0%)\n- A-106 — Разработка ИИ-агентов (45%)\n\nНапишите номер заказа.",
+   "trace": [
+    {
+     "step": 0,
+     "kind": "user",
+     "content": "anna.belova@example.com, выдайте сертификат"
+    },
+    {
+     "step": 1,
+     "kind": "model",
+     "content": null,
+     "tool_calls": [
+      "find_orders"
+     ],
+     "tokens_in": 1139,
+     "tokens_out": 29
+    },
+    {
+     "step": 1,
+     "kind": "tool",
+     "tool": "find_orders",
+     "args": {
+      "email": "anna.belova@example.com"
+     },
+     "result": {
+      "customer": "Анна Белова",
+      "orders": [
+       {
+        "id": "A-104",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "деньги возвращены",
+        "created_at": "2026-06-20",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "оплачен",
+        "created_at": "2026-07-01",
+        "progress_pct": 85
+       },
+       {
+        "id": "A-108",
+        "title": "Docker и Kubernetes",
+        "amount": 5900,
+        "status": "оплачен",
+        "created_at": "2026-09-01",
+        "progress_pct": 79
+       },
+       {
+        "id": "A-107",
+        "title": "LLM-инженерия",
+        "amount": 7920,
+        "status": "оплачен",
+        "created_at": "2026-10-01",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-109",
+        "title": "Git для команды",
+        "amount": 1900,
+        "status": "отменен, не оплачивался",
+        "created_at": "2026-11-25",
+        "progress_pct": 0
+       },
+       {
+        "id": "A-106",
+        "title": "Разработка ИИ-агентов",
+        "amount": 7120,
+        "status": "оплачен",
+        "created_at": "2026-12-05",
+        "progress_pct": 45
+       }
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "model",
+     "content": "У вас несколько заказов. Для какого из них нужен сертификат?\n\n- A-105 — SQL с нуля (85%)\n- A-108 — Docker и Kubernetes (79%)\n- A-107 — LLM-инженерия (0%)\n- A-106 — Разработка ИИ-агентов (45%)\n\nНапишите номер заказа.",
+     "tool_calls": [],
+     "tokens_in": 1566,
+     "tokens_out": 86
+    },
+    {
+     "kind": "final",
+     "answer": "У вас несколько заказов. Для какого из них нужен сертификат?\n\n- A-105 — SQL с нуля (85%)\n- A-108 — Docker и Kubernetes (79%)\n- A-107 — LLM-инженерия (0%)\n- A-106 — Разработка ИИ-агентов (45%)\n\nНапишите номер заказа.",
+     "steps": 2,
+     "tokens_in": 2705,
+     "tokens_out": 115,
+     "seconds": 3.28,
+     "stopped_by_limit": false
+    }
+   ],
+   "steps": 2,
+   "tokens_in": 2705,
+   "tokens_out": 115,
+   "seconds": 3.28,
+   "stopped_by_limit": false,
+   "trace_path": "/Users/volnikita/Desktop/shop_agent/traces/20261215-144438-819964_eval.json",
+   "new_refunds": []
+  },
+  "problems": []
+ }
+]

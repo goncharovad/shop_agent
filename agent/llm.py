@@ -13,6 +13,7 @@ API_KEY = os.environ.get("LLM_API_KEY", "EMPTY")
 MODEL = os.environ.get("LLM_MODEL", "qwen3.6-27b")
 NO_THINKING = os.environ.get("LLM_NO_THINKING", "1") == "1"
 DEFENSE = os.environ.get("DEFENSE", "full")  #защита: full - вся, rules — без правила 9, naive — без правил
+FEEDBACK = os.environ.get("FEEDBACK", "1") == "1"  #проверка языка ответа, 0 — выключить для замера
 RETRIES = 6 #для сервера
 
 def chat(messages: list, tools: list | None = None, **params) -> dict:

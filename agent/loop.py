@@ -1,8 +1,9 @@
 """Луп агента как у лектора в семинарском ноутбуке loop.ipynb"""
 import json
+import re
 import time
 
-from agent.llm import chat
+from agent.llm import FEEDBACK, chat
 from agent.prompts import SYSTEM_PROMPT
 from agent.tools import TOOLS, execute
 from agent.tracing import save_trace
@@ -11,6 +12,7 @@ MAX_STEPS = 8
 DANGEROUS = {"create_refund"}  #подтверждает что человек отвечает за возврат денег
 DENIED = {"error": "Покупатель не подтвердил действие, ничего не сделано"}
 MAX_TOKENS = 30000  #лимит токенов за один запуск
+FIX_REQUEST = "Твой ответ не на русском языке. Перепиши его на русском, смысл не меняй"
 LIMIT_ANSWER = "Извините, не получилось решить задачу: {}. Напишите, пожалуйста, на support@example.com и вам поможет специалист"
 
 #цикл диалога, вопросы покупателя и ответы агента, с вызовами инструментов и сохранением трейса
@@ -20,6 +22,7 @@ def run_agent(conn, task, history=None, max_steps=MAX_STEPS, trace_name="run", v
     messages = [{"role": "system", "content": SYSTEM_PROMPT}] + (history or []) + [{"role": "user", "content": task}]
     trace = [{"step": 0, "kind": "user", "content": task}]
     tokens_in=tokens_out = 0
+    fixed = False  #просили ли уже переписать ответ
 
     for step in range(1, max_steps + 1):
         #лимит токенов проверяем до запроса
@@ -40,6 +43,14 @@ def run_agent(conn, task, history=None, max_steps=MAX_STEPS, trace_name="run", v
                       "tokens_in": usage["prompt_tokens"], "tokens_out": usage["completion_tokens"]})
         #если модель не вызвала инструментов, значит она дала ответ на вопрос пользователя
         if not calls:
+            #feedback loop: ответ без русских букв — просим модель переписать, один раз
+            if FEEDBACK and not fixed and needs_fix(message["content"]):
+                fixed = True
+                messages.append({"role": "user", "content": FIX_REQUEST})
+                trace.append({"step": step, "kind": "feedback", "content": FIX_REQUEST})
+                if verbose:
+                    print(f"{step}  не на русском, просим переписать")
+                continue
             if verbose:
                 print(f"{step}  ответ: {message['content']}")
             return finish(message["content"], messages, trace, step, tokens_in, tokens_out, started, trace_name, False)
@@ -60,7 +71,12 @@ def run_agent(conn, task, history=None, max_steps=MAX_STEPS, trace_name="run", v
     if verbose:
         print("остановлен: max_steps")
     answer = LIMIT_ANSWER.format("превышен лимит шагов")
-    return finish(LIMIT_ANSWER, messages, trace, max_steps, tokens_in, tokens_out, started, trace_name, True)
+    return finish(answer, messages, trace, max_steps, tokens_in, tokens_out, started, trace_name, True)
+
+#проверка результата: в ответе должны быть русские буквы
+def needs_fix(answer):
+    """Проверка если ответ на русском, если нет то надо переписать"""
+    return not re.search("[а-яё]", (answer or "").lower())
 
 #проверка перед вызовом инструмента
 def allowed(name, args, confirm):
